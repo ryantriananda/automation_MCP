@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.db
+screenshots/
+videos/
+.env
+.DS_Store
+*.log

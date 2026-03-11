@@ -1,0 +1,36 @@
+{
+  "name": "ai-qa-automation-platform",
+  "version": "2.0.0",
+  "description": "AI-powered QA automation platform with MCP, Playwright, and Supabase - Production Ready",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:dashboard\" \"npm run dev:mcp\" \"npm run dev:worker\"",
+    "dev:api": "cd apps/api-server && npm run dev",
+    "dev:dashboard": "cd apps/dashboard && npm run dev",
+    "dev:mcp": "cd services/mcp-server && npm run dev",
+    "dev:worker": "cd services/queue-worker && npm run dev",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:e2e": "npm run test:e2e --workspaces",
+    "lint": "npm run lint --workspaces",
+    "type-check": "npm run type-check --workspaces",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:reset": "supabase db reset",
+    "queue:start": "cd services/queue-worker && npm run dev",
+    "visual:update": "cd services/visual-regression && npm run update-baseline"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3",
+    "supabase": "^1.142.2",
+    "prettier": "^3.2.0"
+  }
+}
